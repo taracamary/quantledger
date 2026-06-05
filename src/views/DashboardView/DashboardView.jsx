@@ -1,21 +1,22 @@
 import React, { useState, useMemo } from 'react';
+import { useAppData } from '../../context/AppDataContext';
+import Badge, { STATUS_VARIANT } from '../../components/Badge/Badge';
 import './DashboardView.scss';
 
-const DashboardView = ({ wallets, transactions }) => {
+const DashboardView = () => {
+  const { wallets, transactions } = useAppData();
   const [hoveredPoint, setHoveredPoint] = useState(null);
 
   const totalNetWorth = useMemo(() => {
-    const sum = wallets.reduce((acc, wallet) => acc + (wallet.balance * wallet.rate), 0);
+    const sum = wallets.reduce((acc, w) => acc + w.balance * w.rate, 0);
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(sum);
   }, [wallets]);
 
   const stats = [
-    { id: 1, title: 'Total Net Worth', value: totalNetWorth, change: '+6.2%', isPositive: true, icon: '💰' },
-    { id: 2, title: '24h Profit/Loss', value: '+$1,420.50', change: '+12.4%', isPositive: true, icon: '📈' },
-    { id: 3, title: 'Total Volume (Monthly)', value: '$84,192.00', change: '-2.1%', isPositive: false, icon: '🔄' },
+    { id: 1, title: 'Total Net Worth',       value: totalNetWorth,  change: '+6.2%',  isPositive: true,  icon: '💰' },
+    { id: 2, title: '24h Profit / Loss',     value: '+$1,420.50',   change: '+12.4%', isPositive: true,  icon: '📈' },
+    { id: 3, title: 'Total Volume (Monthly)',value: '$84,192.00',   change: '-2.1%',  isPositive: false, icon: '🔄' },
   ];
-
-  const recentTransactions = useMemo(() => transactions.slice(0, 3), [transactions]);
 
   const chartData = [
     { day: 'Mon', label: '$120k' },
@@ -27,15 +28,16 @@ const DashboardView = ({ wallets, transactions }) => {
     { day: 'Sun', label: totalNetWorth },
   ];
 
+  const recentTransactions = transactions.slice(0, 3);
+
   return (
     <div className="dashboard-view">
-      {/* Шапка дашборда */}
       <div className="dashboard-view__header">
         <h1 className="dashboard-view__title">Performance Dashboard</h1>
         <p className="dashboard-view__subtitle">Welcome back, Sarah! Here is your asset overview for today.</p>
       </div>
 
-      {/* 1. КАРТОЧКИ МЕТРИК */}
+      {/* Metric cards */}
       <div className="stats-grid">
         {stats.map((stat) => (
           <div key={stat.id} className="stat-card">
@@ -53,10 +55,9 @@ const DashboardView = ({ wallets, transactions }) => {
         ))}
       </div>
 
-      {/* ОСНОВНОЙ КОНТЕНТ: ГРАФИК + ТРАНЗАКЦИИ */}
       <div className="dashboard-main-grid">
-        
-        {/* 2. СЕКЦИЯ С АНАЛИТИЧЕСКИМ ГРАФИКОМ */}
+
+        {/* Portfolio chart */}
         <div className="dashboard-card chart-section">
           <div className="dashboard-card__header">
             <h3 className="dashboard-card__title">Portfolio Growth (7 Days)</h3>
@@ -66,64 +67,53 @@ const DashboardView = ({ wallets, transactions }) => {
               </span>
             )}
           </div>
-          
+
           <div className="chart-container">
-            {/* Нативный адаптивный SVG График */}
             <svg viewBox="0 0 700 250" className="analytics-svg">
-              {/* Сетка графика (горизонтальные линии) */}
-              <line x1="0" y1="50" x2="700" y2="50" className="svg-grid-line" />
+              <line x1="0" y1="50"  x2="700" y2="50"  className="svg-grid-line" />
               <line x1="0" y1="125" x2="700" y2="125" className="svg-grid-line" />
               <line x1="0" y1="200" x2="700" y2="200" className="svg-grid-line" />
 
-              {/* Градиент под линией графика */}
               <defs>
                 <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--brand-primary)" stopOpacity="0.25"/>
-                  <stop offset="100%" stopColor="var(--brand-primary)" stopOpacity="0.00"/>
+                  <stop offset="0%"   stopColor="var(--brand-primary)" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="var(--brand-primary)" stopOpacity="0.00" />
                 </linearGradient>
               </defs>
 
-              {/* Заливка области (Area) */}
-              <path 
-                d="M 20 200 L 20 160 L 130 130 L 240 140 L 350 110 L 460 120 L 570 80 L 680 70 L 680 200 Z" 
+              <path
+                d="M 20 200 L 20 160 L 130 130 L 240 140 L 350 110 L 460 120 L 570 80 L 680 70 L 680 200 Z"
                 fill="url(#chartGradient)"
               />
-
-              {/* Основная линия графика (Line) */}
-              <path 
-                d="M 20 160 L 130 130 L 240 140 L 350 110 L 460 120 L 570 80 L 680 70" 
-                fill="none" 
-                stroke="var(--brand-primary)" 
+              <path
+                d="M 20 160 L 130 130 L 240 140 L 350 110 L 460 120 L 570 80 L 680 70"
+                fill="none"
+                stroke="var(--brand-primary)"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
 
-              {/* Интерактивные точки (Dots) */}
-              {[160, 130, 140, 110, 120, 80, 70].map((y, index) => {
-                const x = 20 + index * 110;
-                return (
-                  <circle 
-                    key={index}
-                    cx={x} 
-                    cy={y} 
-                    r={hoveredPoint === index ? "7" : "4"} 
-                    fill="var(--bg-card)"
-                    stroke="var(--brand-primary)"
-                    strokeWidth={hoveredPoint === index ? "4" : "3"}
-                    style={{ cursor: 'pointer', transition: 'all 0.15s ease' }}
-                    onMouseEnter={() => setHoveredPoint(index)}
-                    onMouseLeave={() => setHoveredPoint(null)}
-                  />
-                );
-              })}
+              {[160, 130, 140, 110, 120, 80, 70].map((y, i) => (
+                <circle
+                  key={i}
+                  cx={20 + i * 110}
+                  cy={y}
+                  r={hoveredPoint === i ? '7' : '4'}
+                  fill="var(--bg-card)"
+                  stroke="var(--brand-primary)"
+                  strokeWidth={hoveredPoint === i ? '4' : '3'}
+                  style={{ cursor: 'pointer', transition: 'all 0.15s ease' }}
+                  onMouseEnter={() => setHoveredPoint(i)}
+                  onMouseLeave={() => setHoveredPoint(null)}
+                />
+              ))}
             </svg>
 
-            {/* Подписи дней недели по оси X */}
             <div className="chart-x-axis">
               {chartData.map((d, i) => (
-                <span 
-                  key={i} 
+                <span
+                  key={i}
                   className={`x-axis-label ${hoveredPoint === i ? 'x-axis-label--active' : ''}`}
                 >
                   {d.day}
@@ -133,12 +123,12 @@ const DashboardView = ({ wallets, transactions }) => {
           </div>
         </div>
 
-        {/* 3. СЕКЦИЯ ПОСЛЕДНИХ ТРАНЗАКЦИЙ */}
+        {/* Recent transactions */}
         <div className="dashboard-card recent-section">
           <div className="dashboard-card__header">
             <h3 className="dashboard-card__title">Recent Operations</h3>
           </div>
-          
+
           <div className="recent-list">
             {recentTransactions.map((tx) => (
               <div key={tx.id} className="recent-item">
@@ -151,12 +141,9 @@ const DashboardView = ({ wallets, transactions }) => {
                     <span>{tx.date}</span>
                   </div>
                 </div>
-
                 <div className="recent-item__right">
                   <span className="recent-item__amount">{tx.amount}</span>
-                  <span className={`status-pill status-pill--${tx.status.toLowerCase()}`}>
-                    {tx.status}
-                  </span>
+                  <Badge variant={STATUS_VARIANT[tx.status]}>{tx.status}</Badge>
                 </div>
               </div>
             ))}

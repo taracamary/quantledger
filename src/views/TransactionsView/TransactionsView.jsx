@@ -1,9 +1,12 @@
 import React, { useState, useMemo } from 'react';
+import { useAppData } from '../../context/AppDataContext';
+import Badge, { STATUS_VARIANT } from '../../components/Badge/Badge';
 import './TransactionsView.scss';
 
 const ITEMS_PER_PAGE = 5;
 
-const TransactionsView = ({ transactions }) => {
+const TransactionsView = () => {
+  const { transactions } = useAppData();
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -36,13 +39,12 @@ const TransactionsView = ({ transactions }) => {
 
   return (
     <div className="transactions-view">
-      {/* Шапка */}
       <div className="transactions-view__header">
         <h1 className="transactions-view__title">Transaction History</h1>
         <p className="transactions-view__subtitle">Monitor, filter, and export your ecosystem financial operations.</p>
       </div>
 
-      {/* ПАНЕЛЬ ФИЛЬТРОВ И ПОИСКА */}
+      {/* Search and filters */}
       <div className="filters-panel">
         <div className="filters-panel__search">
           <span className="search-icon">🔍</span>
@@ -81,7 +83,7 @@ const TransactionsView = ({ transactions }) => {
         </div>
       </div>
 
-      {/* ТАБЛИЦА ТРАНЗАКЦИЙ */}
+      {/* Transactions table */}
       <div className="table-container">
         <table className="tx-table">
           <thead>
@@ -102,9 +104,7 @@ const TransactionsView = ({ transactions }) => {
                   <td className="tx-table__id">{tx.id}</td>
                   <td className="tx-table__date">{tx.date}</td>
                   <td>
-                    <span className={`type-badge type-badge--${tx.type.toLowerCase()}`}>
-                      {tx.type}
-                    </span>
+                    <Badge variant={tx.type.toLowerCase()}>{tx.type}</Badge>
                   </td>
                   <td className="tx-table__asset">{tx.asset}</td>
                   <td className={`text-right font-mono ${tx.type === 'Deposit' ? 'text-success' : tx.type === 'Withdrawal' ? 'text-danger' : ''}`}>
@@ -112,9 +112,7 @@ const TransactionsView = ({ transactions }) => {
                   </td>
                   <td className="text-right font-mono">{tx.fiat}</td>
                   <td>
-                    <span className={`status-pill status-pill--${tx.status.toLowerCase()}`}>
-                      {tx.status}
-                    </span>
+                    <Badge variant={STATUS_VARIANT[tx.status]}>{tx.status}</Badge>
                   </td>
                 </tr>
               ))
@@ -129,7 +127,6 @@ const TransactionsView = ({ transactions }) => {
         </table>
       </div>
 
-      {/* БЛОК ПАГИНАЦИИ */}
       {totalPages > 1 && (
         <div className="pagination">
           <button

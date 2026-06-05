@@ -1,7 +1,3 @@
-/* ==========================================================================
-   DASHBOARD VIEW STYLES (BEM & SCSS)
-   ========================================================================== */
-
 .dashboard-view {
   &__header {
     margin-bottom: 32px;
@@ -21,7 +17,6 @@
   }
 }
 
-/* СЕТКА КАРТОЧЕК МЕТРИК */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -29,11 +24,11 @@
   margin-bottom: 32px;
 
   @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr); // На планшетах сжимаем до 2 колонок
+    grid-template-columns: repeat(2, 1fr);
   }
 
   @media (max-width: 640px) {
-    grid-template-columns: 1fr; // На мобилках выстраиваем в линию
+    grid-template-columns: 1fr;
   }
 }
 
@@ -85,7 +80,6 @@
   }
 }
 
-/* БЭЙДЖИ ТРЕНДОВ (+ / -) */
 .trend-badge {
   font-size: 12px;
   font-weight: 600;
@@ -103,7 +97,6 @@
   }
 }
 
-/* ГЛАВНАЯ СЕТКА: ГРАФИК + ОПЕРАЦИИ */
 .dashboard-main-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -111,7 +104,7 @@
   align-items: start;
 
   @media (max-width: 1150px) {
-    grid-template-columns: 1fr; // Перестраиваем блоки друг под друга
+    grid-template-columns: 1fr;
   }
 }
 
@@ -138,7 +131,6 @@
   }
 }
 
-/* СТИЛИЗАЦИЯ SVG ГРАФИКА */
 .chart-section {
   .chart-tooltip-value {
     font-size: 13px;
@@ -163,7 +155,7 @@
   .svg-grid-line {
     stroke: var(--border-color);
     stroke-width: 1;
-    stroke-dasharray: 4 4; // Пунктирные линии сетки
+    stroke-dasharray: 4 4;
   }
 
   .chart-x-axis {
@@ -187,7 +179,6 @@
   }
 }
 
-/* СТИЛИ СПИСКА ТРАНЗАКЦИЙ */
 .recent-list {
   display: flex;
   flex-direction: column;
@@ -253,7 +244,6 @@
   }
 }
 
-/* МИНИ-ПИЛЮЛИ СТАТУСОВ */
 .status-pill {
   font-size: 11px;
   font-weight: 600;
@@ -268,6 +258,6 @@
 
   &--pending {
     background-color: rgba(245, 158, 11, 0.1);
-    color: #f59e0b; // Прекрасный янтарно-желтый для ожидания
+    color: #f59e0b;
   }
 }

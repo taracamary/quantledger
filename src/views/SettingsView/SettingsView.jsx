@@ -41,13 +41,11 @@ const SettingsView = () => {
 
   return (
     <div className="settings-view">
-      {/* Шапка кабинета */}
       <div className="settings-view__header">
         <h1 className="settings-view__title">Personal Account</h1>
         <p className="settings-view__subtitle">Manage your profile settings, security preferences, and digital identity.</p>
       </div>
 
-      {/* Уведомление об успешном сохранении */}
       {showSuccessAlert && (
         <div className="success-alert">
           <span>✨ Changes saved successfully! Your profile has been updated.</span>
@@ -56,7 +54,7 @@ const SettingsView = () => {
 
       <div className="settings-grid">
         
-        {/* ЛЕВАЯ КОЛОНКА: КАРТОЧКА ПРОФИЛЯ */}
+        {/* Profile card — left column */}
         <div className="settings-card profile-card">
           <div className="profile-card__avatar-wrapper">
             <div className="profile-card__avatar">SJ</div>
@@ -78,10 +76,8 @@ const SettingsView = () => {
           </div>
         </div>
 
-        {/* ПРАВАЯ КОЛОНКА: ФОРМЫ НАСТРОЕК */}
+        {/* Forms — right column */}
         <div className="settings-main-content">
-          
-          {/* ФОРМА РЕДАКТИРОВАНИЯ ДАННЫХ */}
           <form onSubmit={handleSubmit} className="settings-card">
             <h3 className="settings-card__title">Profile Information</h3>
             <div className="form-grid">
@@ -143,12 +139,10 @@ const SettingsView = () => {
             </button>
           </form>
 
-          {/* БЛОК БЕЗОПАСНОСТИ И ТОГГЛОВ */}
           <div className="settings-card security-section">
             <h3 className="settings-card__title">Security & Preferences</h3>
             
             <div className="toggle-list">
-              {/* Тоггл 1: Двухфакторка */}
               <div className="toggle-item">
                 <div className="toggle-item__text">
                   <h4>Two-Factor Authentication (2FA)</h4>
@@ -164,7 +158,6 @@ const SettingsView = () => {
                 </label>
               </div>
 
-              {/* Тоггл 2: Уведомления */}
               <div className="toggle-item">
                 <div className="toggle-item__text">
                   <h4>Email Notifications</h4>

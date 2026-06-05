@@ -1,7 +1,3 @@
-/* ==========================================================================
-   TRANSACTIONS VIEW STYLES (BEM & FLEX/GRID)
-   ========================================================================== */
-
 .transactions-view {
   &__header {
     margin-bottom: 32px;
@@ -21,7 +17,6 @@
   }
 }
 
-/* ПАНЕЛЬ С ТЕКСТОВЫМ ПОИСКОМ И ВЫПАДАЮЩИМИ СПИСКАМИ */
 .filters-panel {
   display: flex;
   justify-content: space-between;
@@ -30,7 +25,7 @@
   margin-bottom: 24px;
 
   @media (max-width: 768px) {
-    flex-direction: column; // На мобилках выстраиваем фильтры в стек
+    flex-direction: column;
     align-items: stretch;
   }
 
@@ -75,12 +70,11 @@
     gap: 12px;
 
     @media (max-width: 480px) {
-      flex-direction: column; // На совсем маленьких экранах селекторы один под другим
+      flex-direction: column;
     }
   }
 }
 
-/* КАСТОМИЗАЦИЯ СЕЛЕКТОВ */
 .select-wrapper {
   select {
     padding: 11px 32px 11px 16px;
@@ -91,7 +85,7 @@
     border-radius: var(--radius-md);
     color: var(--text-primary);
     cursor: pointer;
-    appearance: none; // Скрываем дефолтную стрелочку браузера
+    appearance: none;
     background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
@@ -105,26 +99,25 @@
   }
 }
 
-/* КОНТЕЙНЕР ТАБЛИЦЫ (ЗАЩИТА СТРАНИЦЫ ОТ РАСПИРАНИЯ) */
 .table-container {
   width: 100%;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  overflow-x: auto; // Горизонтальный скролл на мобилках
+  overflow-x: auto;
 }
 
-/* СЕМАНТИЧЕСКАЯ ТАБЛИЦА */
 .tx-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   font-size: 14px;
 
-  th, td {
+  th,
+  td {
     padding: 16px 20px;
-    white-space: nowrap; // Не дает тексту переноситься на новые строки внутри ячеек
+    white-space: nowrap;
   }
 
   th {
@@ -146,7 +139,12 @@
     }
 
     &:hover {
-      background-color: rgba(98, 126, 234, 0.02); // Легкая брендовая подсветка строки при ховере
+      background-color: rgba(
+        98,
+        126,
+        234,
+        0.02
+      );
     }
   }
 
@@ -166,37 +164,64 @@
   }
 }
 
-/* ХЕЛПЕРЫ ВЫРАВНИВАНИЯ И ШРИФТОВ */
-.text-right { text-align: right; }
-.font-mono { font-family: monospace; font-size: 14px; font-weight: 600; }
-.text-success { color: var(--brand-success); }
-.text-danger { color: var(--brand-danger); }
+.text-right {
+  text-align: right;
+}
 
-/* БЭЙДЖИ ТИПОВ ОПЕРАЦИЙ */
+.font-mono {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.text-success {
+  color: var(--brand-success);
+}
+
+.text-danger {
+  color: var(--brand-danger);
+}
+
 .type-badge {
   font-size: 12px;
   font-weight: 600;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
 
-  &--deposit { background-color: rgba(16, 185, 129, 0.1); color: var(--brand-success); }
-  &--withdrawal { background-color: rgba(239, 68, 68, 0.1); color: var(--brand-danger); }
-  &--trade { background-color: rgba(98, 126, 234, 0.1); color: var(--brand-primary); }
+  &--deposit {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--brand-success);
+  }
+  &--withdrawal {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--brand-danger);
+  }
+  &--trade {
+    background-color: rgba(98, 126, 234, 0.1);
+    color: var(--brand-primary);
+  }
 }
 
-/* СТАТУСНЫЕ ПИЛЮЛИ */
 .status-pill {
   font-size: 11px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
 
-  &--completed { background-color: rgba(16, 185, 129, 0.1); color: var(--brand-success); }
-  &--pending { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-  &--failed { background-color: rgba(239, 68, 68, 0.1); color: var(--brand-danger); }
+  &--completed {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--brand-success);
+  }
+  &--pending {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+  }
+  &--failed {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--brand-danger);
+  }
 }
 
-/* ПУСТОЕ СОСТОЯНИЕ ТАБЛИЦЫ */
 .table-empty-state {
   text-align: center;
   color: var(--text-muted);
@@ -204,7 +229,6 @@
   font-size: 15px;
 }
 
-/* БЛОК УПРАВЛЕНИЯ ПАГИНАЦИЕЙ */
 .pagination {
   display: flex;
   justify-content: space-between;
@@ -215,7 +239,9 @@
   &__info {
     font-size: 13px;
     color: var(--text-muted);
-    strong { color: var(--text-primary); }
+    strong {
+      color: var(--text-primary);
+    }
   }
 
   &__btn {

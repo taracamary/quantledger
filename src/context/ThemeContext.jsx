@@ -4,10 +4,13 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('quantledger-theme');
-    if (savedTheme) return savedTheme;
+    const saved = localStorage.getItem('quantledger-theme');
+    if (saved) return saved;
 
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const prefersDark =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+
     return prefersDark ? 'dark' : 'light';
   });
 

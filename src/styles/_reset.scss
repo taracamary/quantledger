@@ -1,30 +1,20 @@
-/* ==========================================================================
-   Modern CSS Reset & Base Defaults
-   ========================================================================== */
-
-/* 1. Принудительный border-box для всех элементов и их псевдоклассов */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* 2. Убираем дефолтные внешние и внутренние отступы */
 * {
   margin: 0;
   padding: 0;
 }
 
-/* 3. Настройки для HTML */
 html {
-  /* Говорим браузеру, что приложение поддерживает и светлую, и темную темы.
-     Это предотвращает мерцание белого фона при загрузке темной темы */
   color-scheme: light dark;
   height: 100%;
   scroll-behavior: smooth;
 }
 
-/* 4. Настройки для Body */
 body {
   min-height: 100vh;
   line-height: 1.5;
@@ -33,18 +23,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 5. Элементы форм (Критично для Fintech-дашбордов с кучей инпутов и кнопок) */
 input,
 button,
 textarea,
 select {
-  font: inherit; /* Заставляем наследовать шрифт от body, а не использовать системный */
+  font: inherit;
   color: inherit;
   background: transparent;
   border: none;
 }
 
-/* Убираем дефолтную рамку фокуса, но сохраняем доступность с клавиатуры (добавим кастомный focus-visible позже) */
 input:focus,
 button:focus,
 textarea:focus,
@@ -56,14 +44,12 @@ button {
   cursor: pointer;
 }
 
-/* Избавляемся от дефолтной стрелочки в select (опционально, для кастомных селектов) */
 select {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
 }
 
-/* 6. Сброс списков и ссылок (утилитарный подход) */
 ul,
 ol {
   list-style: none;
@@ -74,7 +60,6 @@ a {
   color: inherit;
 }
 
-/* 7. Работа с графикой и медиа */
 img,
 picture,
 video,
@@ -85,7 +70,6 @@ svg {
   height: auto;
 }
 
-/* 8. Убираем анимации для пользователей, у которых они отключены в ОС (A11y / Доступность) */
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;

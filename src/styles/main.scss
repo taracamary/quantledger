@@ -15,10 +15,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   APP LAYOUT (СТРУКТУРА ПРИЛОЖЕНИЯ)
-   ========================================================================== */
-
 .app-layout {
   display: flex;
   min-height: 100vh;
@@ -30,12 +26,12 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    min-width: 0; // Защита от распирания флекс-элементов широкими таблицами
-    padding-left: 260px; // Ширина десктопного сайдбара, чтобы контент не залезал под него
+    min-width: 0;
+    padding-left: 260px;
     transition: padding-left var(--transition-base, 0.25s ease);
 
     @media (max-width: 768px) {
-      padding-left: 0; // На мобилках сайдбар фиксированный скрытый, убираем отступ
+      padding-left: 0;
     }
   }
 
@@ -45,12 +41,11 @@ h1, h2, h3, h4, h5, h6 {
     overflow-y: auto;
 
     @media (max-width: 576px) {
-      padding: 16px; // Меньше паддингов на совсем маленьких экранах
+      padding: 16px;
     }
   }
 }
 
-/* ТЕМНАЯ ПОДЛОЖКА ДЛЯ МОБИЛЬНОГО МЕНЮ */
 .sidebar-overlay {
   position: fixed;
   top: 0;
@@ -58,8 +53,8 @@ h1, h2, h3, h4, h5, h6 {
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(2px); // Красивое легкое размытие заднего плана
-  z-index: 1050; // Строго между основным контентом и открытым сайдбаром
+  backdrop-filter: blur(2px);
+  z-index: 1050;
   animation: fadeInOverlay 0.2s ease-out;
 }
 

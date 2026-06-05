@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Button from '../../components/Button/Button';
 import Modal from '../../components/Modal/Modal';
+import { useAppData } from '../../context/AppDataContext';
 import { useToast } from '../../context/ToastContext';
 import './WalletsView.scss';
 
@@ -10,7 +11,8 @@ const WALLET_META = {
   'w-3': { code: 'USDT', icon: '₮', color: '#10b981' },
 };
 
-const WalletsView = ({ wallets, onAddTx }) => {
+const WalletsView = () => {
+  const { wallets, addTransaction } = useAppData();
   const { addToast } = useToast();
   const [amountInput, setAmountInput] = useState('');
   const [addressInput, setAddressInput] = useState('');
@@ -43,8 +45,8 @@ const WalletsView = ({ wallets, onAddTx }) => {
   const handleFormSubmit = (e) => {
     e.preventDefault();
 
-    if (modalActive.type === 'Send' && onAddTx) {
-      const newTx = {
+    if (modalActive.type === 'Send') {
+      addTransaction({
         id: `TX-${Date.now()}`,
         type: 'Withdrawal',
         asset: modalActive.walletCode,
@@ -52,8 +54,7 @@ const WalletsView = ({ wallets, onAddTx }) => {
         fiat: '$0.00',
         status: 'Pending',
         date: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      };
-      onAddTx(newTx);
+      });
     }
 
     addToast(`${modalActive.type} request submitted for ${modalActive.walletName}`, 'success');

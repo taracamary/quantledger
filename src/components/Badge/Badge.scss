@@ -1,0 +1,35 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  &--success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--brand-success);
+    .badge__dot { background-color: var(--brand-success); }
+  }
+
+  &--pending {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--brand-warning);
+    .badge__dot { background-color: var(--brand-warning); }
+  }
+
+  &--failed {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--brand-danger);
+    .badge__dot { background-color: var(--brand-danger); }
+  }
+}

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Design Tokens & Themes (Light/Dark)
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  // Brand Colors
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #4f46e5;
+  --brand-success: #10b981;
+  --brand-warning: #f59e0b;
+  --brand-danger: #ef4444;
+
+  // Backgrounds
+  --bg-main: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-surface: #f1f5f9;
+
+  // Text colors
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-brand: #ffffff;
+
+  // Borders & Dividers
+  --border-color: #e2e8f0;
+
+  // Spacing & Shape
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  // Elevation
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+
+  // Motion
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  // Brand Colors
+  --brand-primary: #818cf8;
+  --brand-primary-hover: #6366f1;
+  --brand-success: #34d399;
+  --brand-warning: #fbbf24;
+  --brand-danger: #f87171;
+
+  // Backgrounds
+  --bg-main: #0f172a;
+  --bg-sidebar: #1e293b;
+  --bg-card: #1e293b;
+  --bg-surface: #1e293b;
+
+  // Text colors
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-on-brand: #0f172a;
+
+  // Borders & Dividers
+  --border-color: #334155;
+}
+
+// Global SCSS constants (theme-independent)
+$font-main: 'Inter', system-ui, -apple-system, sans-serif;
+
+// Smooth theme transitions
+body, aside, div, table, tr, th, td, input, button, header {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+}

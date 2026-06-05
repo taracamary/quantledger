@@ -1,0 +1,50 @@
+/* ==========================================================================
+   SASS Mixins & Breakpoints (Modern Syntax)
+   ========================================================================== */
+
+@use 'sass:map'; // Подключаем встроенный модуль для работы с картами
+
+// Сетка брейкпоинтов для адаптива
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1440px
+);
+
+@mixin respond-to($breakpoint) {
+  // Используем современный синтаксис модуля map
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error "Неизвестный брейкпоинт: #{$breakpoint}.";
+  }
+}
+
+// Быстрый Flexbox центр
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Кастомный красивый скроллбар для таблиц и сайдбара
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    &:hover {
+      background: var(--text-muted);
+    }
+  }
+}
